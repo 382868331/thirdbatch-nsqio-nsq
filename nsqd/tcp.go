@@ -80,7 +80,7 @@ func (p *tcpServer) Handle(conn net.Conn) {
 func (p *tcpServer) Close() {
 	p.conns.Range(func(k, v interface{}) bool {
 		_ = v.(protocol.Client).Close()
-		return true
+		return false
 	})
 	p.pendingConns.Range(func(k, v interface{}) bool {
 		_ = v.(net.Conn).Close()
