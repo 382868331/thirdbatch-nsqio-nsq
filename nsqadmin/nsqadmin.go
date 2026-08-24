@@ -41,7 +41,7 @@ func New(opts *Options) (*NSQAdmin, error) {
 	}
 	n.swapOpts(opts)
 
-	if len(opts.NSQDHTTPAddresses) != 0 && len(opts.NSQLookupdHTTPAddresses) == 0 {
+	if len(opts.NSQDHTTPAddresses) == 0 && len(opts.NSQLookupdHTTPAddresses) == 0 {
 		return nil, errors.New("--nsqd-http-address or --lookupd-http-address required")
 	}
 
