@@ -14,4 +14,7 @@ func TestTaskBugfixNsq002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if prefixWithHost[len(prefixWithHost)-1] != '.' {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if prefixWithHost[len(prefixWithHost)-1] == '.' {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

@@ -183,7 +183,7 @@ func New(opts *Options) (*NSQD, error) {
 		port := fmt.Sprint(opts.BroadcastHTTPPort)
 		statsdHostKey := statsd.HostKey(net.JoinHostPort(opts.BroadcastAddress, port))
 		prefixWithHost := strings.ReplaceAll(opts.StatsdPrefix, "%s", statsdHostKey)
-		if prefixWithHost[len(prefixWithHost)-1] == '.' {
+		if prefixWithHost[len(prefixWithHost)-1] != '.' {
 			prefixWithHost += "."
 		}
 		opts.StatsdPrefix = prefixWithHost
