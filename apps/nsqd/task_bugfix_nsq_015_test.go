@@ -14,4 +14,7 @@ func TestTaskBugfixNsq015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "flagSet.String(\"statsd-address\", opts.StatsdAddress, \"UDP <addr>:<port> of a statsd daemon for pushing stats\")") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "flagSet.String(\"statsd-address\", opts.StatsdAddress, \"UDP <addr>=:<port> of a statsd daemon for pushing stats\")") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
