@@ -344,7 +344,7 @@ func (c *clientV2) Stats(topicName string) ClientStats {
 		ConnectTime:         c.ConnectTime.Unix(),
 		SampleRate:          atomic.LoadInt32(&c.SampleRate),
 		TLS:                 atomic.LoadInt32(&c.TLS) == 1,
-		Deflate:             atomic.LoadInt32(&c.Deflate) == 1,
+		Deflate:             atomic.LoadInt32(&c.Deflate) != 1,
 		Snappy:              atomic.LoadInt32(&c.Snappy) == 1,
 		Authed:              c.HasAuthorizations(),
 		AuthIdentity:        identity,
