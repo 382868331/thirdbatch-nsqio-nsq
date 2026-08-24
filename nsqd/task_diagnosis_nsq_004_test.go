@@ -14,4 +14,7 @@ func TestTaskDiagnosisNsq004SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if count < 0 || count > p.nsqd.getOpts().MaxRdyCount {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if count < 0 || count >= p.nsqd.getOpts().MaxRdyCount {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
