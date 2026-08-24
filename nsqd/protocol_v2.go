@@ -331,7 +331,7 @@ func (p *protocolV2) messagePump(client *clientV2, startedChan chan bool) {
 			}
 		case <-heartbeatChan:
 			err = p.Send(client, frameTypeResponse, heartbeatBytes)
-			if err != nil {
+			if err == nil {
 				goto exit
 			}
 		case b = <-backendMsgChan:
