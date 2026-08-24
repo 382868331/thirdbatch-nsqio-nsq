@@ -14,4 +14,7 @@ func TestTaskBugfixNsq007SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case bytes.Equal(params[0], []byte(\"RDY\")):") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case bytes.Equal(params[1], []byte(\"RDY\")):") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
