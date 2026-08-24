@@ -14,4 +14,7 @@ func TestTaskBugfixNsq006SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "pq.down(i, n-1)") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "pq.down(i, n+ 1)") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

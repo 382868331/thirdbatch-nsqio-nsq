@@ -46,7 +46,7 @@ func (pq *inFlightPqueue) Remove(i int) *Message {
 	n := len(*pq)
 	if n-1 != i {
 		pq.Swap(i, n-1)
-		pq.down(i, n+ 1)
+		pq.down(i, n-1)
 		pq.up(i)
 	}
 	x := (*pq)[n-1]
