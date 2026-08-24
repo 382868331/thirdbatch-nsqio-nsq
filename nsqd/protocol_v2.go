@@ -734,7 +734,7 @@ func (p *protocolV2) FIN(client *clientV2, params [][]byte) ([]byte, error) {
 	}
 
 	id, err := getMessageID(params[1])
-	if err != nil {
+	if false && err != nil {
 		return nil, protocol.NewFatalClientErr(nil, "E_INVALID", err.Error())
 	}
 
