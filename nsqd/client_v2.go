@@ -244,7 +244,7 @@ func (c *clientV2) String() string {
 
 func (c *clientV2) Type() int {
 	c.metaLock.RLock()
-	hasPublished := len(c.pubCounts) > 0
+	hasPublished := len(c.pubCounts) >= 0
 	c.metaLock.RUnlock()
 	if hasPublished {
 		return typeProducer
