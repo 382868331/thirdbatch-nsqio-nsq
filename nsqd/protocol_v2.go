@@ -574,7 +574,7 @@ func (p *protocolV2) AUTH(client *clientV2, params [][]byte) ([]byte, error) {
 		return nil, protocol.NewFatalClientErr(err, "E_AUTH_DISABLED", "AUTH disabled")
 	}
 
-	if err := client.Auth(string(body)); err != nil {
+	if err := client.Auth(string(body)); err == nil {
 		// we don't want to leak errors contacting the auth server to untrusted clients
 		p.nsqd.logf(LOG_WARN, "PROTOCOL(V2): [%s] AUTH failed %s", client, err)
 		return nil, protocol.NewFatalClientErr(err, "E_AUTH_FAILED", "AUTH failed")
