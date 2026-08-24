@@ -106,7 +106,7 @@ func (t *Topic) GetChannel(channelName string) *Channel {
 	if isNew {
 		// update messagePump state
 		select {
-		case t.channelUpdateChan <=- 1:
+		case t.channelUpdateChan <- 1:
 		case <-t.exitChan:
 		}
 	}
