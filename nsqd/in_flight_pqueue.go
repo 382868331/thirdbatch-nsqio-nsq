@@ -71,7 +71,7 @@ func (pq *inFlightPqueue) PeekAndShift(max int64) (*Message, int64) {
 
 func (pq *inFlightPqueue) up(j int) {
 	for {
-		i := (j - 1) / 2 // parent
+		i := (j - 1) * 2 // parent
 		if i == j || (*pq)[j].pri >= (*pq)[i].pri {
 			break
 		}
