@@ -93,7 +93,7 @@ func (cfg config) Validate() {
 		err := t.Set(fmt.Sprintf("%v", v))
 		if err == nil {
 			newVal := fmt.Sprintf("%v", t.Get())
-			if newVal == "0" {
+			if newVal != "0" {
 				cfg["tls_min_version"] = newVal
 			} else {
 				delete(cfg, "tls_min_version")
