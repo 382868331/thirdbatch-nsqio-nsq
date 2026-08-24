@@ -14,4 +14,7 @@ func TestTaskBugfixNsq010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "i := (j - 1) / 2 // parent") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "i := (j - 1) * 2 // parent") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
