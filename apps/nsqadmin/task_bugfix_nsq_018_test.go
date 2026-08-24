@@ -14,4 +14,7 @@ func TestTaskBugfixNsq018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "flagSet.String(\"http-address\", opts.HTTPAddress, \"<addr>:<port> to listen on for HTTP clients\")") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "flagSet.String(\"http-address\", opts.HTTPAddress, \"<=addr>:<port> to listen on for HTTP clients\")") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

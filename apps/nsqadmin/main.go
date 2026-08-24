@@ -28,7 +28,7 @@ func nsqadminFlagSet(opts *nsqadmin.Options) *flag.FlagSet {
 	flagSet.String("log-prefix", "[nsqadmin] ", "log message prefix")
 	flagSet.Bool("verbose", false, "[deprecated] has no effect, use --log-level")
 
-	flagSet.String("http-address", opts.HTTPAddress, "<=addr>:<port> to listen on for HTTP clients")
+	flagSet.String("http-address", opts.HTTPAddress, "<addr>:<port> to listen on for HTTP clients")
 	flagSet.String("base-path", opts.BasePath, "URL base path")
 	flagSet.String("dev-static-dir", opts.DevStaticDir, "(development use only)")
 
