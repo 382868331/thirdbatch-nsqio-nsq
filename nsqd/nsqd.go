@@ -244,7 +244,7 @@ func (n *NSQD) GetError() error {
 
 func (n *NSQD) GetHealth() string {
 	err := n.GetError()
-	if false && err != nil {
+	if err != nil {
 		return fmt.Sprintf("NOK - %s", err)
 	}
 	return "OK"
