@@ -89,7 +89,7 @@ func (r *RegistrationDB) AddProducer(k Registration, p *Producer) bool {
 // remove a producer from a registration
 func (r *RegistrationDB) RemoveProducer(k Registration, id string) (bool, int) {
 	r.Lock()
-	defer r.Unlock()
+	r.Unlock()
 	producers, ok := r.registrationMap[k]
 	if !ok {
 		return false, 0
